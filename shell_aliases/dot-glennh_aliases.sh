@@ -1,5 +1,5 @@
-export ANDROID_SDK_ROOT="/home/glenn/Android/Sdk"
-export ANDROID_HOME="/home/glenn/Android/Sdk"
+#export ANDROID_SDK_ROOT="/home/glenn/Android/Sdk"
+#export ANDROID_HOME="/home/glenn/Android/Sdk"
 #export ANDROID_HOME="/opt/android-sdk"
 export PATH="$PATH:$HOME/.cargo/bin:$HOME/bin"
 export PYTHON_BASIC_REPL=1
@@ -370,10 +370,10 @@ get_host() {
     host="$1"
     dbg=1
 
-    timeout .2 ping -c 1 "${host}.local" &>/dev/null && echo -n "${host}.local" && return 0
+    timeout .3 avahi-resolve -n "${host}.local" &>/dev/null && echo -n "${host}.local" && return 0
     if [[ -f ~/.tailscale_suffix ]]; then
         tailscale_suffix="$(cat ~/.tailscale_suffix)"
-        timeout .2 ping -c 1 "${host}.${tailscale_suffix}" &>/dev/null && echo -n "${host}.${tailscale_suffix}" && return 0
+        timeout .3 ping -c 1 "${host}.${tailscale_suffix}" &>/dev/null && echo -n "${host}.${tailscale_suffix}" && return 0
     fi
 
     timeout .2 ping -c 1 "${host}" &>/dev/null && echo -n "${host}" && return 0
